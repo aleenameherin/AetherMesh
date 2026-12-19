@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aethermesh-app
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: VITE_SNS_WEBHOOK_URL
+        sync: false
+      - key: VITE_SNS_AUTH_TYPE
+        value: bearer
+      - key: VITE_SNS_API_KEY
+        sync: false
+      - key: VITE_SNS_AUTH_HEADER
+        value: Authorization
+      - key: VITE_SNS_SOURCE_ID
+        value: aethermesh-frontend
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
